@@ -1,6 +1,6 @@
 # Visor de profilaxis antibiótica quirúrgica: aplicación web instalable
 
-Esta carpeta contiene el visor listo para publicar como aplicación web instalable (PWA). Cuando se agrega a la pantalla de inicio del celular, aparece con el ícono propio (bisturí y cruz) y el nombre **Profilaxis antibiótica prequirúrgica**, y se abre a pantalla completa, sin la barra del navegador. Después de abrirlo una vez con conexión, también funciona sin internet.
+Esta carpeta contiene el visor listo para publicar como aplicación web instalable (PWA). Cuando se agrega a la pantalla de inicio del celular, aparece con el ícono propio (bisturí y cruz) y el nombre **Profilaxis Qx** (nombre completo dentro de la aplicación: Profilaxis antibiótica prequirúrgica), y se abre a pantalla completa, sin la barra del navegador. Después de abrirlo una vez con conexión, también funciona sin internet.
 
 ## Contenido
 
