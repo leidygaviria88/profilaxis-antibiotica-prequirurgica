@@ -48,32 +48,10 @@ header{background:var(--band);color:#fff}
 header h1{font-size:clamp(30px,4.4vw,48px);max-width:16ch}
 header p{margin:10px 0 0;color:#d6ece6;max-width:62ch}
 </style>
-<style>
-.inst{display:none;align-items:center;gap:10px;margin-top:18px;min-height:44px;padding:10px 18px;border:0;border-radius:999px;background:#fff;color:#036147;font-weight:600;cursor:pointer}
-.inst.on{display:inline-flex}
-.inst svg{width:20px;height:20px}
-dialog.howto{border:0;border-radius:16px;padding:22px;max-width:360px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0005}
-dialog.howto::backdrop{background:#0008}
-dialog.howto h3{font-size:20px;margin:0 0 12px}
-dialog.howto ol{margin:0 0 16px;padding-left:22px}
-dialog.howto li{margin-bottom:10px}
-dialog.howto .ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--soft);vertical-align:middle;margin:0 2px}
-dialog.howto button{min-height:44px;width:100%;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:600;cursor:pointer}
-</style>
 <header class="band"><div class="wrap">
   <h1>Profilaxis antibiótica prequirúrgica</h1>
   <p>Elija la especialidad y el procedimiento para ver el esquema, las dosis y la hora de cada refuerzo. Si el paciente ya recibe antibióticos, indique cuáles para saber qué hacer antes de la incisión y durante la cirugía.</p>
-  <button type="button" class="inst" id="inst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Instalar aplicación</button>
 </div></header>
-<dialog class="howto" id="howto">
-  <h3>Instalar en iPhone</h3>
-  <ol>
-    <li>Abra esta página en Safari y toque <span class="ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v8h14v-8"/></svg></span> <b>Compartir</b>.</li>
-    <li>Elija <b>Agregar a pantalla de inicio</b> y luego <b>Agregar</b>.</li>
-  </ol>
-  <p class="note" style="margin:0 0 14px">El ícono quedará en su pantalla con el nombre Profilaxis Qx.</p>
-  <button type="button" id="howtoClose">Entendido</button>
-</dialog>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
@@ -329,16 +307,6 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;
   $('#t1').value='Ampicilina/Sulbactam';fillT2();renderTx()}).catch(()=>{$('#res').innerHTML='<div class="msg">No se pudieron cargar los datos del visor.</div>'});
 }
 </script>
-<script>{
-const b=document.getElementById('inst'),d=document.getElementById('howto');let ev=null;
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(!standalone&&ios)b.classList.add('on');
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!standalone)b.classList.add('on')});
-addEventListener('appinstalled',()=>{b.classList.remove('on');ev=null});
-b.addEventListener('click',async()=>{if(ev){ev.prompt();try{await ev.userChoice}catch(_){}ev=null;b.classList.remove('on')}else if(d.showModal){d.showModal()}});
-document.getElementById('howtoClose').addEventListener('click',()=>d.close());
-}</script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body>
 </html>
